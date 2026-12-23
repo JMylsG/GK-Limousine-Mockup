@@ -213,6 +213,14 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .reveal.on{opacity:1;transform:none}
 
+/* computers: words left, car edge to edge */
+@media(min-width:1001px) and (min-height:560px){
+  #home{height:min(94vh,1180px,92vw);height:min(94svh,1180px,92vw)}
+  .stage{position:absolute;inset:0}
+  .car{--w:min(266cqh,178cqw);width:var(--w);left:calc(50% + 4cqw);bottom:calc(128px - var(--w)*.1238);transform:translateX(-48.4%)}
+  .intro{text-align:left;padding-top:clamp(8px,2.6vh,40px)}
+  .bar{margin-top:auto}
+}
 @media(max-width:1000px){
   .bar{gap:10px;padding:8px}
   .modes label{padding:0 13px;font-size:1rem}
