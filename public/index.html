@@ -105,7 +105,31 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 .logo span{font-size:.375rem;font-weight:700;letter-spacing:.045em;line-height:1;white-space:nowrap}
 nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,36px);font-size:1rem}
 nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:48px;color:rgba(255,255,255,.86)}
-nav a:hover{color:#fff}
+nav a:hover,nav button:hover{color:#fff}
+header{position:relative;z-index:5}
+nav button{font:inherit;border:0;background:none;color:rgba(255,255,255,.86);min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.svc-b svg{width:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.svc-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.links,.pages{display:flex;align-items:center;gap:inherit}
+.svc{position:relative}
+.menu-b,.svc-h{display:none!important}
+.tel{white-space:nowrap}
+.sub-m,.links{transition:opacity .2s,transform .3s var(--ease),visibility .2s}
+.sub-m{position:absolute;top:calc(100% + 4px);left:-22px;min-width:232px;padding:10px;border-radius:18px;background:#19191c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px #000;opacity:0;visibility:hidden;transform:translateY(-6px)}
+.svc-b[aria-expanded=true]~.sub-m{opacity:1;visibility:visible;transform:none}
+.sub-m a{display:flex;padding:0 14px;border-radius:10px;white-space:nowrap}
+.sub-m a:hover{background:rgba(255,255,255,.07)}
+@media(max-width:760px),(max-width:950px) and (max-height:480px) and (orientation:landscape){
+  .menu-b{display:inline-flex!important}
+  .svc-b{display:none!important}
+  .links{position:absolute;top:calc(100% + 2px);left:12px;right:12px;display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:start;padding:16px 14px 14px 22px;border-radius:22px;background:#19191c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -10px #000;opacity:0;visibility:hidden;transform:translateY(-8px)}
+  .open .links{opacity:1;visibility:visible;transform:none}
+  .svc-h{display:block!important;color:#a9a8ae;font-size:1rem;line-height:28px}
+  .sub-m,.svc-b~.sub-m{position:static;min-width:0;padding:0;background:none;box-shadow:none;opacity:1;visibility:inherit;transform:none;transition:none}
+  .sub-m a{padding:0}
+  .sub-m a:hover{background:none}
+  .pages{display:grid;gap:0;padding:28px 0 0 18px;border-left:1px solid rgba(255,255,255,.12)}
+}
 .intro{text-align:center;padding-top:clamp(4px,1.6vh,20px)}
 h1{font-size:clamp(3.125rem,6.2vw,5.5rem);line-height:1.04;letter-spacing:-.015em}
 h1 em{font:italic 500 1.12em/.9 Cormorant,Georgia,serif;letter-spacing:-.02em}
@@ -131,6 +155,7 @@ h1 .sub{font:400 clamp(1.0625rem,1.5vw,1.3125rem)/1.45 var(--sans);letter-spacin
 .q{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.4;text-wrap:pretty}
 .by{margin-top:16px}
 .since{border-left:1px solid var(--line);padding-left:clamp(24px,3vw,40px)}
+#corporate{scroll-margin-top:40vh}
 .since li+li{margin-top:16px}
 .since b{display:block;font:400 1.375rem/1.35 var(--serif)}
 .since span{color:var(--muted);font-size:1rem}
@@ -234,7 +259,6 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
   .crew{grid-template-columns:1fr}
 }
 @media(max-width:700px){
-  .lnk{display:none}
   header .wrap{padding-block:10px}
   .car{width:178vw;width:min(178cqw,440cqh);bottom:46%;transform:translate(-48%,43%)}
   h1{font-size:clamp(3.125rem,15.4vw,4.25rem)}
@@ -276,7 +300,6 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
 @media(min-width:701px) and (max-width:760px) and (min-height:481px){.modes label{padding:0 9px}.pickd{gap:8px}.bar .btn{padding:0 16px}}
 @media(max-width:700px) and (min-height:720px){.stack{grid-auto-rows:1fr}.card{grid-template-rows:auto 1fr}.card{position:sticky;top:12px}.card:nth-child(2){top:22px}.card:nth-child(3){top:32px}}
 @media(max-width:950px) and (max-height:480px) and (orientation:landscape){
-  .lnk{display:none}
   header .wrap{padding-block:6px}
   #home{height:100svh;min-height:330px}
   header .wrap{padding-block:2px}
@@ -312,10 +335,22 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
     <div class="wrap">
       <a class="logo" href="#home" aria-label="GK Limousine Service, top of page"><svg viewBox="70 100 2210 1060" aria-hidden="true"><path fill-rule="evenodd" d="M 637 112 C 380 112, 247 113, 243 113 C 231 115, 200 123, 195 125 C 192 126, 186 128, 182 130 C 132 149, 92 202, 84 261 C 82 268, 81 278, 80 284 L 78 293 78 628 C 77 875, 78 966, 79 976 C 80 995, 86 1030, 89 1037 C 90 1040, 92 1046, 93 1049 C 95 1057, 104 1075, 110 1084 C 137 1124, 166 1144, 216 1156 C 249 1165, 230 1164, 498 1164 C 754 1164, 747 1164, 765 1159 C 770 1157, 777 1156, 781 1155 C 799 1150, 814 1136, 827 1110 C 837 1092, 839 1089, 842 1095 C 843 1099, 853 1139, 855 1148 C 857 1157, 858 1160, 863 1162 L 867 1164 995 1164 L 1123 1164 1126 1162 C 1130 1159, 1130 1156, 1127 1142 C 1114 1084, 1115 1105, 1115 865 C 1114 619, 1114 617, 1123 578 C 1129 545, 1129 540, 1123 535 L 1120 533 804 533 C 450 532, 475 532, 471 541 C 470 544, 470 673, 471 675 C 474 681, 484 681, 495 677 C 504 674, 507 673, 526 671 L 542 668 674 668 L 806 668 809 670 C 810 671, 813 674, 814 676 L 816 681 816 832 C 816 926, 816 986, 816 992 C 814 1008, 805 1020, 791 1025 C 775 1030, 777 1030, 597 1029 L 428 1029 420 1027 C 401 1021, 391 1010, 387 988 L 385 980 385 638 C 385 258, 384 287, 392 272 C 399 258, 406 253, 424 249 L 432 247 673 247 C 956 246, 999 247, 1026 255 C 1029 256, 1036 257, 1042 258 C 1047 260, 1055 262, 1060 263 C 1071 267, 1078 265, 1078 258 C 1078 249, 1074 221, 1070 203 C 1069 196, 1066 182, 1065 172 C 1059 131, 1054 113, 1047 112 C 1041 111, 1008 111, 637 112 M 1250 112 C 1244 114, 1243 118, 1245 126 C 1246 129, 1247 136, 1248 140 C 1249 144, 1251 153, 1252 159 C 1260 192, 1260 192, 1259 653 L 1259 1059 1257 1080 C 1256 1094, 1255 1105, 1253 1113 C 1241 1163, 1241 1162, 1266 1164 C 1286 1165, 1563 1165, 1572 1164 C 1584 1162, 1585 1159, 1580 1140 C 1578 1134, 1576 1125, 1575 1121 C 1575 1117, 1573 1108, 1572 1102 C 1567 1074, 1566 1035, 1567 918 L 1567 829 1569 824 C 1572 816, 1576 811, 1641 743 C 1647 736, 1655 727, 1659 723 C 1663 719, 1672 708, 1681 700 C 1689 691, 1699 680, 1704 675 C 1720 657, 1719 659, 1723 659 C 1732 659, 1733 661, 1776 748 C 1787 770, 1802 801, 1810 817 C 1818 833, 1826 850, 1828 854 C 1830 858, 1832 863, 1833 864 C 1835 866, 1836 869, 1837 872 C 1838 874, 1845 889, 1853 905 C 1861 922, 1871 941, 1875 949 C 1879 957, 1883 965, 1884 968 C 1885 970, 1889 978, 1892 985 C 1896 991, 1901 1001, 1903 1006 C 1906 1011, 1910 1019, 1912 1024 C 1917 1035, 1935 1070, 1937 1074 C 1938 1075, 1939 1078, 1941 1081 C 1943 1089, 1974 1151, 1977 1156 C 1979 1158, 1982 1160, 1984 1162 L 1989 1164 2162 1164 C 2343 1164, 2340 1164, 2342 1160 C 2343 1158, 2341 1154, 2334 1147 C 2310 1119, 2300 1107, 2291 1092 C 2288 1086, 2284 1081, 2283 1079 C 2281 1078, 2279 1074, 2278 1071 C 2276 1068, 2274 1064, 2272 1062 C 2270 1059, 2266 1052, 2263 1045 C 2259 1038, 2255 1031, 2253 1028 C 2251 1025, 2248 1019, 2245 1015 C 2243 1010, 2236 997, 2231 987 C 2221 968, 2209 945, 2197 923 C 2194 916, 2191 911, 2191 910 C 2190 909, 2176 882, 2155 842 C 2152 836, 2149 831, 2149 830 C 2148 830, 2143 819, 2137 807 C 2126 786, 2123 781, 2110 757 C 2107 750, 2099 736, 2093 725 C 2088 713, 2081 701, 2079 697 C 2077 693, 2068 677, 2060 661 C 2052 644, 2042 625, 2038 619 C 2031 606, 2022 588, 2008 561 C 2004 553, 1996 539, 1991 529 C 1986 519, 1977 503, 1973 494 C 1968 485, 1963 475, 1961 471 C 1947 449, 1946 437, 1958 425 C 1966 418, 1979 403, 1986 395 C 1989 391, 1996 383, 2002 377 C 2008 370, 2018 359, 2025 352 C 2048 325, 2063 309, 2075 296 C 2082 289, 2090 280, 2093 276 C 2114 251, 2148 216, 2165 201 C 2169 198, 2177 191, 2183 187 C 2188 182, 2196 176, 2201 172 C 2205 169, 2213 163, 2219 159 C 2224 155, 2235 146, 2244 140 C 2272 119, 2273 118, 2269 114 L 2266 112 2148 112 L 2030 112 2027 114 C 2025 115, 2024 118, 2023 121 C 2013 156, 2004 168, 1961 213 C 1946 228, 1929 245, 1924 251 C 1918 256, 1897 278, 1876 300 C 1854 321, 1837 339, 1837 339 C 1836 340, 1742 436, 1724 455 C 1718 460, 1698 481, 1679 500 C 1591 590, 1578 602, 1573 601 C 1567 601, 1567 609, 1567 439 C 1566 208, 1566 201, 1580 135 C 1583 117, 1583 115, 1577 113 C 1574 111, 1253 111, 1250 112"/></svg><span aria-hidden="true">LIMOUSINE SERVICE</span></a>
       <nav aria-label="Main">
-        <a class="lnk" href="#services">Airport prices</a>
-        <a class="lnk" href="#weddings">Weddings</a>
-        <a class="lnk" href="#about">George</a>
+        <div class="links" id="menu">
+          <div class="svc">
+            <button class="svc-b" type="button" aria-expanded="false" aria-controls="svc">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+            <span class="svc-h" aria-hidden="true">Services</span>
+            <ul class="sub-m" id="svc">
+              <li><a href="#services">Airport</a></li>
+              <li><a href="#weddings">Weddings &amp; shuttles</a></li>
+              <li><a href="#nights">Nights out &amp; prom</a></li>
+              <li><a href="#vintage">Vintage cars</a></li>
+              <li><a href="#corporate">Corporate</a></li>
+            </ul>
+          </div>
+          <div class="pages"><a href="#services">Prices</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+        </div>
         <a class="tel" href="tel:+18454227683">(845) 422-7683</a>
+        <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       </nav>
     </div>
   </header>
@@ -340,6 +375,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
     <ul class="since">
       <li><b>Rockland County</b><span>Based in Tappan, New York</span></li>
       <li><b>24-hour service</b><span>Early flights and late nights</span></li>
+      <li id="corporate"><b>Corporate rides</b><span>Flat prices for meetings and work trips</span></li>
     </ul>
   </div>
 </section>
@@ -404,7 +440,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
       </article>
       <article class="card c-night nite" id="nights">
         <div><h2>Night on <em>the town</em></h2>
-        <p class="lede">You drink, we drive. One flat price.</p>
+        <p class="lede">You drink, we drive. One flat price. Prom groups too, with no hourly minimum.</p>
         <a class="btn btn-main" href="sms:+18454227683?&amp;body=Hi%20George%2C%20I'd%20like%20a%20flat%20price%20for%20a%20night%20out.%20Date%3A%20">Text for a price</a></div>
         <img src="assets/nightout.webp" width="1200" height="688" loading="lazy" alt="White stretch limo at night with its doors open">
       </article>
@@ -468,7 +504,13 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
 <script>
 (function(){
   document.querySelectorAll('[name=ride]').forEach(function(e){e.addEventListener('change',function(){document.getElementById('home').parentNode.classList.add('picked')})});
-  var d=document,r=[].slice.call(d.querySelectorAll('.reveal'));
+  var d=document,nav=d.querySelector('nav'),mb=nav.querySelector('.menu-b'),sb=nav.querySelector('.svc-b');
+  function set(b,o){b.setAttribute('aria-expanded',o);if(b===mb){nav.classList.toggle('open',o);b.textContent=o?'Close':'Menu'}}
+  function shut(){set(mb,false);set(sb,false)}
+  [mb,sb].forEach(function(b){b.addEventListener('click',function(){set(b,b.getAttribute('aria-expanded')!=='true')})});
+  d.addEventListener('click',function(e){if(!nav.contains(e.target)||e.target.closest('nav a'))shut()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=[mb,sb].filter(function(x){return x.getAttribute('aria-expanded')==='true'})[0];shut();if(b)b.focus()}});
+  var r=[].slice.call(d.querySelectorAll('.reveal'));
   if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('on')});return}
   var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
   r.forEach(function(e){io.observe(e)});
