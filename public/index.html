@@ -67,22 +67,21 @@ figcaption,.by{color:var(--muted);font-size:1rem}
 .dark{color:#fff;background:var(--night)}
 #home{position:sticky;top:0;overflow:clip;display:flex;flex-direction:column;height:min(94vh,960px);height:min(94svh,960px);min-height:560px;isolation:isolate}
 .stage{flex:1;min-height:0;position:relative;z-index:-1;container-type:size}
-.car{position:absolute;aspect-ratio:2560/1205;width:min(116vw,1500px);width:min(122cqw,322cqh);left:50%;bottom:0;transform:translate(-66.4%,15%)}
+.car{position:absolute;aspect-ratio:1672/941;width:min(116vw,1700px);width:min(150cqw,392cqh,2100px);left:50%;bottom:0;transform:translate(-48.4%,20%)}
 .car>*{position:absolute;inset:0}
 .car img{width:100%;height:100%;object-fit:cover;animation:roll 3.4s var(--ease) .2s both}
 @keyframes roll{from{transform:scale(.94)}to{transform:none}}
-.edge{inset:-2px!important;background:linear-gradient(90deg,var(--night) 1%,rgba(11,11,13,0) 30%,rgba(11,11,13,0) 91%,var(--night) 99.6%),linear-gradient(var(--night) 1%,rgba(11,11,13,0) 26%,rgba(11,11,13,0) 82%,var(--night) 98%)}
+.edge{inset:-2px!important;background:linear-gradient(90deg,var(--night) .5%,rgba(11,11,13,0) 17%,rgba(11,11,13,0) 83%,var(--night) 99.5%),linear-gradient(rgba(11,11,13,0) 80%,var(--night) 99%)}
 /* the light changes with the ride */
 .mood{opacity:0;transition:opacity .9s ease}
-.floor{background:radial-gradient(ellipse 36% 20% at 64% 86%,rgba(176,20,44,.5),rgba(125,12,29,.2) 46%,rgba(125,12,29,0) 100%)}
-.gold{background:radial-gradient(ellipse 60% 85% at 62% 46%,#d9a860,rgba(217,168,96,.55) 55%,rgba(217,168,96,0));mix-blend-mode:color}
-.wine{background:radial-gradient(ellipse 60% 85% at 62% 50%,#8e1024,rgba(125,12,29,.55) 50%,rgba(125,12,29,0));mix-blend-mode:color}
+.floor{background:radial-gradient(ellipse 33% 9% at 46% 78.5%,rgba(176,20,44,.42),rgba(125,12,29,.18) 48%,rgba(125,12,29,0) 100%)}
+.gold{background:radial-gradient(ellipse 52% 60% at 44% 62%,#d9a860,rgba(217,168,96,.55) 55%,rgba(217,168,96,0));mix-blend-mode:color}
+.wine{background:radial-gradient(ellipse 52% 60% at 44% 62%,#8e1024,rgba(125,12,29,.55) 50%,rgba(125,12,29,0));mix-blend-mode:color}
 #m2:checked~.stage .gold{opacity:.58}
 #m3:checked~.stage .wine{opacity:.5}
-#m3:checked~.stage img{opacity:.8}
 .car img{transition:opacity .9s ease}
 /* headlights flash when you pick */
-.flash{opacity:0;background:radial-gradient(circle at 40.8% 49%,#fff 0,rgba(226,234,255,.75) 3%,rgba(200,214,255,.28) 11%,rgba(200,214,255,0) 24%),radial-gradient(circle at 78.4% 45%,#fff 0,rgba(226,234,255,.75) 3%,rgba(200,214,255,.28) 11%,rgba(200,214,255,0) 24%)}
+.flash{opacity:0;background:radial-gradient(circle at 22.7% 60%,#fff 0,rgba(226,234,255,.6) 1.5%,rgba(200,214,255,.2) 4.5%,rgba(200,214,255,.06) 10%,rgba(200,214,255,0) 19%),radial-gradient(circle at 40% 60%,#fff 0,rgba(226,234,255,.65) 2%,rgba(200,214,255,.22) 6%,rgba(200,214,255,.07) 13%,rgba(200,214,255,0) 24%)}
 .picked #m1:checked~.stage .flash{animation:f1 .9s ease-out}
 .picked #m2:checked~.stage .flash{animation:f2 .9s ease-out}
 .picked #m3:checked~.stage .flash{animation:f3 .9s ease-out}
@@ -90,7 +89,7 @@ figcaption,.by{color:var(--muted);font-size:1rem}
 @keyframes f2{0%,38%{opacity:0}12%{opacity:1}56%{opacity:1}100%{opacity:0}}
 @keyframes f3{0%,38%{opacity:0}12%{opacity:1}56%{opacity:1}100%{opacity:0}}
 /* headlights first, then the car, then the words */
-.veil{background:radial-gradient(ellipse 34% 62% at 60% 48%,rgba(11,11,13,.62),var(--night));animation:lights 2.4s cubic-bezier(.4,0,.2,1) .35s both}
+.veil{background:radial-gradient(ellipse 24% 17% at 31% 60%,rgba(11,11,13,.3),var(--night));animation:lights 2.4s cubic-bezier(.4,0,.2,1) .35s both}
 @keyframes lights{0%{opacity:1}14%{opacity:.5}22%{opacity:.86}100%{opacity:0}}
 .intro>*{animation:lit 1.7s ease-out .5s both}
 @keyframes lit{from{opacity:.16}16%{opacity:.6}26%{opacity:.3}to{opacity:1}}
@@ -227,7 +226,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
 @media(max-width:700px){
   .lnk{display:none}
   header .wrap{padding-block:10px}
-  .car{width:190vw;width:min(180cqw,400cqh);bottom:50%;transform:translate(-66.4%,55%)}
+  .car{width:178vw;width:min(178cqw,440cqh);bottom:46%;transform:translate(-48%,43%)}
   h1{font-size:clamp(3.125rem,15.4vw,4.25rem)}
   h1 .sub{margin-top:.5em}
   .bar{display:block;width:auto;max-width:none;margin:0 16px 22px;padding:8px;border-radius:26px}
@@ -275,7 +274,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
   h1{font-size:2.75rem}
   h1 .sub{font-size:1rem;max-width:15em;margin-top:4px}
   .stage{position:absolute;inset:34px 0 40px 38%}
-  .car{width:min(130cqw,330cqh);bottom:50%;transform:translate(-66.4%,50%)}
+  .car{width:min(172cqw,520cqh);bottom:0;transform:translate(-46%,15%)}
   .bar{display:flex;border-radius:999px;margin:auto auto 14px;padding:6px;width:fit-content;gap:10px}
   .modes label{min-height:44px;padding:0 14px}
   .pickd{flex-wrap:nowrap}
@@ -314,7 +313,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
     <h1><span>Nothing <em>Less.</em></span> <span class="sub">First-class rides at a fair price, since 1986.</span></h1>
     <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=GK+Limousine+Service+Tappan+NY" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg></span>5.0 from 99 Google reviews</a>
   </div>
-  <div class="stage"><div class="car"><img src="assets/car.webp" srcset="assets/car-m.webp 1280w,assets/car.webp 2200w" sizes="(max-width:700px) 190vw,min(116vw,1700px)" width="2200" height="1036" fetchpriority="high" alt="Black luxury sedan facing you with its headlights on"><i class="mood gold"></i><i class="mood wine"></i><i class="floor"></i><i class="flash"></i><i class="veil"></i><i class="dusk"></i><i class="edge"></i></div></div>
+  <div class="stage"><div class="car"><img src="assets/car.webp" width="1672" height="941" fetchpriority="high" alt="Chauffeur in a black suit waiting beside a long black sedan with its headlights on"><i class="mood gold"></i><i class="mood wine"></i><i class="floor"></i><i class="flash"></i><i class="veil"></i><i class="dusk"></i><i class="edge"></i></div></div>
   <div class="bar" id="cta">
     <div class="modes" role="group" aria-label="What is the ride for?"><label for="m1">Airport</label><label for="m2">Weddings</label><label for="m3">Nights out</label></div>
     <div class="pickd p1"><a class="link" href="#services">From $140, tip and tolls in <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-main" href="sms:+18454227683?&amp;body=Hi%20George%2C%20I%20need%20a%20ride%20to%20the%20airport.%20When%3A%20">Text George</a><a class="btn btn-line" href="tel:+18454227683">Call</a></div>
