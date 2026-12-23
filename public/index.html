@@ -80,6 +80,8 @@ figcaption,.by{color:var(--muted);font-size:1rem}
 #m2:checked~.stage .gold{opacity:.58}
 #m3:checked~.stage .wine{opacity:.5}
 .car img{transition:opacity .9s ease}
+/* headlights on: bloom, plus light spilling on the floor */
+.glow{mix-blend-mode:screen;background:radial-gradient(circle at 22.7% 60%,rgba(236,241,255,.8),rgba(205,217,255,.36) 3.5%,rgba(190,205,255,.13) 9%,rgba(190,205,255,.04) 16%,rgba(190,205,255,0) 25%),radial-gradient(circle at 40% 60%,rgba(236,241,255,.8),rgba(205,217,255,.34) 4%,rgba(190,205,255,.12) 10%,rgba(190,205,255,.04) 17%,rgba(190,205,255,0) 26%),radial-gradient(ellipse 30% 11% at 25% 82%,rgba(214,224,255,.42),rgba(200,212,255,.15) 50%,rgba(200,212,255,0))}
 /* headlights flash when you pick */
 .flash{opacity:0;background:radial-gradient(circle at 22.7% 60%,#fff 0,rgba(226,234,255,.6) 1.5%,rgba(200,214,255,.2) 4.5%,rgba(200,214,255,.06) 10%,rgba(200,214,255,0) 19%),radial-gradient(circle at 40% 60%,#fff 0,rgba(226,234,255,.65) 2%,rgba(200,214,255,.22) 6%,rgba(200,214,255,.07) 13%,rgba(200,214,255,0) 24%)}
 .picked #m1:checked~.stage .flash{animation:f1 .9s ease-out}
@@ -313,7 +315,7 @@ footer{align-items:center;display:flex;flex-wrap:wrap;justify-content:space-betw
     <h1><span>Nothing <em>Less.</em></span> <span class="sub">First-class rides at a fair price, since 1986.</span></h1>
     <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=GK+Limousine+Service+Tappan+NY" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9z"/></svg></span>5.0 from 99 Google reviews</a>
   </div>
-  <div class="stage"><div class="car"><img src="assets/car.webp" width="1672" height="941" fetchpriority="high" alt="Chauffeur in a black suit waiting beside a long black sedan with its headlights on"><i class="mood gold"></i><i class="mood wine"></i><i class="floor"></i><i class="flash"></i><i class="veil"></i><i class="dusk"></i><i class="edge"></i></div></div>
+  <div class="stage"><div class="car"><img src="assets/car.webp" width="1672" height="941" fetchpriority="high" alt="Chauffeur in a black suit waiting beside a long black sedan with its headlights on"><i class="glow"></i><i class="mood gold"></i><i class="mood wine"></i><i class="floor"></i><i class="flash"></i><i class="veil"></i><i class="dusk"></i><i class="edge"></i></div></div>
   <div class="bar" id="cta">
     <div class="modes" role="group" aria-label="What is the ride for?"><label for="m1">Airport</label><label for="m2">Weddings</label><label for="m3">Nights out</label></div>
     <div class="pickd p1"><a class="link" href="#services">From $140, tip and tolls in <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-main" href="sms:+18454227683?&amp;body=Hi%20George%2C%20I%20need%20a%20ride%20to%20the%20airport.%20When%3A%20">Text George</a><a class="btn btn-line" href="tel:+18454227683">Call</a></div>
